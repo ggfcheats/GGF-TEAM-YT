@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GHOST MODS - Link Unlocker Pro</title>
+    <style>
+        /* CONFIGURAÇÕES GERAIS E CORES NEON */
+        :root {
+            --bg-gradient: linear-gradient(135deg, #0f0c20 0%, #15102a 50%, #060409 100%);
+            --panel-bg: rgba(255, 255, 255, 0.03);
+            --panel-border: rgba(255, 255, 255, 0.08);
+            --text-main: #ffffff;
+            --text-muted: #8b86a3;
+            --primary: #a855f7;
+            --secondary: #06b6d4;
+            --success: #10b981;
+            --danger: #ef4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* EFEITO GLASSMORPHISM */
+        .card {
+            background: var(--panel-bg);
+            border: 1px solid var(--panel-border);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        /* CABEÇALHO */
+        .header {
+            text-align: center;
+        }
+        .logo-area img {
+            width: 80px;
+            filter: drop-shadow(0 0 15px var(--primary));
+            margin-bottom: 10px;
+        }
+        .header h1 {
+            font-size: 1.8rem;
+            letter-spacing: 2px;
+            background: linear-gradient(to right, var(--secondary), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .header p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 6px;
+        }
+
+        /* BARRA DE PROGRESSO */
+        .progress-container {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        .progress-bar-bg {
+            background: rgba(255, 255, 255, 0.05);
+            height: 10px;
+            border-radius: 50px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(to right, var(--secondary), var(--primary));
+            box-shadow: 0 0 10px var(--primary);
+            transition: width 0.4s ease;
+        }
+
+        /* MISSÕES / PASSOS */
+        .mission-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .mission-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.01);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            padding: 16px;
+            border-radius: 12px;
+            transition: 0.2s ease;
+        }
+        .mission-item:hover {
+            border-color: rgba(168, 85, 247, 0.2);
+            background: rgba(255, 255, 255, 0.02);
+        }
+        .mission-info h3 {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+        .mission-info p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+        .btn-action {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: 0.2s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 14px rgba(168, 85, 247, 0.3);
+        }
+        .btn-primary:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+        .btn-success {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--success);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            pointer-events: none;
+        }
+
+        /* ÁREA DE DOWNLOAD (ZONA FINAL) */
+        .download-zone {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .btn-download {
+            width: 100%;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            cursor: not-allowed;
+            background: #221c38;
+            color: var(--text-muted);
+            transition: 0.3s;
+        }
+        .btn-download.unlocked {
+            background: linear-gradient(to right, var(--secondary), var(--primary));
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.4);
+        }
+
+        /* TABELA DE LICENÇAS */
+        .license-title {
+            font-size: 1.1rem;
+            margin-bottom: 16px;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .license-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .license-table tr {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+        .license-table tr:last-child {
+            border-bottom: none;
+        }
+        .license-table td {
+            padding: 12px 6px;
+            font-size: 0.9rem;
+        }
+        .license-table td.label {
+            color: var(--text-muted);
+            width: 40%;
+        }
+        .license-table td.value {
+            text-align: right;
+            font-weight: 500;
+        }
+        .badge {
+            background: rgba(6, 182, 212, 0.1);
+            color: var(--secondary);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="card header">
+        <div class="logo-area">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h1>GHOST MODS</h1>
+        <p>Complete as tarefas abaixo para liberar o acesso aos links premium.</p>
+    </div>
+
+    <div class="card progress-container">
+        <div class="progress-info">
+            <span>Progresso de liberação</span>
+            <span id="progress-text">0/3 - 0%</span>
+        </div>
+        <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="progress-bar"></div>
+        </div>
+    </div>
+
+    <div class="card mission-list">
+        <div class="mission-item">
+            <div class="mission-info">
+                <h3>Inscreva-se no Canal</h3>
+                <p>Inscreva-se para apoiar o criador do script.</p>
+            </div>
+            <a href="https://youtube.com" target="_blank" class="btn-action btn-primary" onclick="completeStep(1, this)">Ir para o Canal</a>
+        </div>
+        <div class="mission-item">
+            <div class="mission-info">
+                <h3>Assista ao Tutorial</h3>
+                <p>Veja como configurar o mod menu sem erros.</p>
+            </div>
+            <a href="https://youtube.com" target="_blank" class="btn-action btn-primary" onclick="completeStep(2, this)">Assistir Vídeo</a>
+        </div>
+        <div class="mission-item">
+            <div class="mission-info">
+                <h3>Entre no Grupo</h3>
+                <p>Fique por dentro das atualizações semanais.</p>
+            </div>
+            <a href="https://whatsapp.com" target="_blank" class="btn-action btn-primary" onclick="completeStep(3, this)">Entrar no Grupo</a>
+        </div>
+    </div>
+
+    <div class="card download-zone">
+        <button class="btn-download" id="download-btn" disabled>Aguardando Tarefas...</button>
+    </div>
+
+    <div class="card">
+        <div class="license-title">
+            <span>🔏 Licenças & Registros</span>
+        </div>
+        <table class="license-table">
+            <tr>
+                <td class="label">Usuário</td>
+                <td class="value">Daniel</td>
+            </tr>
+            <tr>
+                <td class="label">Key Gerada</td>
+                <td class="value" style="font-family: monospace; color: var(--secondary);">ROSPPZYW</td>
+            </tr>
+            <tr>
+                <td class="label">Tipo de Acesso</td>
+                <td class="value"><span class="badge">Script Mobile</span></td>
+            </tr>
+            <tr>
+                <td class="label">Validade</td>
+                <td class="value" style="color: var(--success);">Vitalício (Ilimitado)</td>
+            </tr>
+            <tr>
+                <td class="label">Vendedor Oficial</td>
+                <td class="value">ISAC MENU</td>
+            </tr>
+        </table>
+    </div>
+
+</div>
+
+<script>
+    const completedSteps = new Set();
+    const totalSteps = 3;
+
+    function completeStep(stepNumber, element) {
+        // Evita duplicar cliques na mesma missão
+        if (completedSteps.has(stepNumber)) return;
+
+        // Adiciona ao registro de conclusões
+        completedSteps.add(stepNumber);
+
+        // Altera o visual do botão para "Confirmado"
+        element.textContent = "✓ Confirmado";
+        element.className = "btn-action btn-success";
+
+        // Atualiza a barra matemática de preenchimento
+        const percent = Math.round((completedSteps.size / totalSteps) * 100);
+        document.getElementById("progress-bar").style.width = percent + "%";
+        document.getElementById("progress-text").textContent = `${completedSteps.size}/${totalSteps} - ${percent}%`;
+
+        // Se atingir 100%, destrava o botão de download principal
+        if (completedSteps.size === totalSteps) {
+            const downloadBtn = document.getElementById("download-btn");
+            downloadBtn.removeAttribute("disabled");
+            downloadBtn.className = "btn-download unlocked";
+            downloadBtn.textContent = "➔ Baixar Arquivo Agora";
+            
+            // Adiciona o link real de redirecionamento do download
+            downloadBtn.onclick = function() {
+                window.location.href = "https://www.mediafire.com"; 
+            };
+        }
+    }
+</script>
+
+</body>
+</html>
