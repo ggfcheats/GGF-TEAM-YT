@@ -1,4 +1,4 @@
-# 🚀 ggf TEAM YT — Repositório Oficial
+# 🚀 GGF TEAM YT — Repositório Oficial
 
 Bem-vindo ao diretório oficial do canal **ggf TEAM YT** no GitHub! Este espaço foi criado para centralizar, organizar e disponibilizar todos os códigos, scripts, ferramentas e tutoriais apresentados em nossos vídeos no YouTube.
 
